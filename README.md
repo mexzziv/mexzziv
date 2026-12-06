@@ -13,6 +13,20 @@ Desde 2015 construyo software que se usa en negocios reales: puntos de venta, pl
 - **Plataforma POS SaaS multi-tenant** *(privado)*: backend en Laravel + PostgreSQL + Redis, app móvil en React Native/Expo, panel de administración en Next.js y microservicio de analítica e IA en FastAPI. Incluye facturación CFDI, pagos, modo offline, módulo de restaurante/KDS, comercio por WhatsApp, CI/CD con runners self-hosted, pruebas de carga con k6 y un pentest interno.
 - **Bot de trading algorítmico para Polymarket** *(privado)*: Python con arquitectura hexagonal, modos backtest/paper/live, feeds de precios en tiempo real, un clúster de workers de investigación con dashboard, y optimización de parámetros con algoritmos genéticos.
 
+### 🔒 Trabajo privado (resumen)
+
+La mayor parte de mi trabajo vive en repositorios privados: **20+ repos propios** más proyectos de organización. Este es un resumen, sin código ni datos de clientes:
+
+| Proyecto | Qué es | Stack | Mi rol |
+|---|---|---|---|
+| **Plataforma POS SaaS** (2026) | Punto de venta multi-tenant para comercios y restaurantes: inventario, sucursales, CFDI, pagos, offline, KDS, WhatsApp e IA | Laravel · PostgreSQL · Redis · React Native · Next.js · FastAPI | Co-desarrollador principal, con 1,100+ commits: backend, pruebas, seguridad y CI/CD |
+| **Bot de trading algorítmico** (2026) | Trading automatizado en mercados de predicción, con backtest, paper y live, feeds en tiempo real y optimización genética | Python · asyncio · WebSockets · FastAPI · Docker | Autor principal (~120 commits) |
+| **Store API** (2022–2025) | API REST de gestión de tiendas con dueños, empleados y autenticación por token | Rails 8 · PostgreSQL · JWT · RSpec · Docker | Autor principal |
+| **Tienda Fácil** (2022–2023) | Punto de venta en la nube, antecesor de la plataforma POS | Rails · PostgreSQL · Docker | Autor principal |
+| **APIs para clientes** (2021, 2023) | Backends y paneles administrativos a la medida | Laravel · Vue · MySQL | Desarrollador |
+| **Tiendas en línea** (2019) | E-commerce y plataforma de desarrollo web | Rails · JavaScript | Desarrollador |
+| **Laboratorios** (2023–2024) | Plantillas Docker para Laravel y CakePHP, paneles con Orchid, testing con PHPUnit y curso de PostgreSQL | PHP · Docker · PostgreSQL | Autor |
+
 ### 🛠️ Stack
 
 <p>
