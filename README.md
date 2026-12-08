@@ -18,7 +18,7 @@
 
 Desarrollador con formación en **Ingeniería en Sistemas Computacionales** y **más de 7 años construyendo software en producción** (desde 2019; mis primeros sistemas a la medida fueron en 2016): **e-commerce, ERPs, fintech, telecomunicaciones y puntos de venta multi-tenant**.
 
-- 💐 **EnviaFlores.com (2023–2026):** backend del e-commerce de flores más conocido de México. Participé en la **migración de CakePHP a Laravel**, diseñé el **caché del catálogo** (respuesta de **2 s a menos de 1 s**) y lideré la migración de los módulos de **Atención a Clientes** como tech lead en formación.
+- 💐 **EnviaFlores.com (2023–2026):** backend de un e-commerce de flores con envío a todo México. Participé en la **migración de CakePHP a Laravel**, diseñé el **caché del catálogo** (respuesta de **2 s a menos de 1 s**) y lideré la migración de los módulos de **Atención a Clientes** como tech lead en formación.
 - 🏢 Antes: **referente técnico** en el ERP de Grupo Panamotors, **backend en Rails** para Betterware Connect (~10,000 usuarios activos) y **líder técnico de 5 desarrolladores** en una fintech.
 - 🧾 Hoy: **autor principal de una plataforma POS SaaS multi-tenant** (1,400+ commits): Laravel, React Native, Next.js y FastAPI, con pagos, CFDI e IA.
 - 🤖 **Trabajo con agentes de IA todos los días** (Claude Code, antes Codex): flujos de issue a PR con validación, skills propias, servidores MCP y enrutamiento de modelos por costo.
