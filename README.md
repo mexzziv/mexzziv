@@ -32,15 +32,12 @@ Uso la IA como un **equipo con reglas**, no como autocompletado. Así se lleva u
 
 ```mermaid
 flowchart LR
-  I["📋 Issue"] --> B["🌿 Rama dedicada"]
-  B --> A["🤖 Agente implementa<br/>+ pruebas"]
-  A --> T["🧪 Prueba negativa<br/>cross-tenant"]
-  T --> O["📜 Contrato OpenAPI<br/>backend · app · panel"]
-  O --> P["🔀 PR con Closes #N"]
-  P --> C{"✅ CI verde<br/>(runner propio)"}
-  C -->|Falla| A
-  C -->|Pasa| V["🏷️ pr:validated<br/>+ revisión humana"]
-  V --> M["🏁 Merge"]
+  I["📋 Issue"] --> A["🤖 Agente en rama propia<br/>código + pruebas"]
+  A --> T["🧪 Prueba negativa cross-tenant<br/>+ contrato OpenAPI"]
+  T --> P["🔀 PR con Closes #N"]
+  P --> C{"✅ CI verde?"}
+  C -->|No| A
+  C -->|Sí| M["🏁 pr:validated<br/>revisión y merge"]
 ```
 
 | Qué hago | Cómo lo hago |
