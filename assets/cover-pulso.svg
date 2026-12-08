@@ -1,0 +1,14 @@
+<svg width="640" height="400" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="400" fill="#0F1220"/>
+            <rect x="40" y="40" width="560" height="320" rx="14" fill="#0A0C15" stroke="#262B44"/>
+            <circle cx="66" cy="64" r="6" fill="#FF5F57"/><circle cx="86" cy="64" r="6" fill="#FEBC2E"/><circle cx="106" cy="64" r="6" fill="#28C840"/>
+            <g font-family="Consolas,Menlo,monospace" font-size="17">
+              <text x="66" y="112" fill="#3FD07A">$ <tspan fill="#E8EDF2">pulso estado</tspan></text>
+              <text x="66" y="150" fill="#9AA5B1">fuentes   <tspan fill="#E8EDF2">INEGI · datos.gob.mx</tspan></text>
+              <text x="66" y="182" fill="#9AA5B1">motor     <tspan fill="#E8EDF2">DuckDB</tspan></text>
+              <text x="66" y="214" fill="#9AA5B1">analista  <tspan fill="#7AA7FF">sonnet</tspan></text>
+              <text x="66" y="246" fill="#9AA5B1">ingesta   <tspan fill="#FFB27A">haiku</tspan></text>
+              <text x="66" y="278" fill="#9AA5B1">verifica  <tspan fill="#FFB27A">haiku</tspan></text>
+              <text x="66" y="320" fill="#3FD07A">$ <tspan fill="#E8EDF2">▍</tspan></text>
+            </g>
+          </svg>

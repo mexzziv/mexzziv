@@ -3,9 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://mexzziv.github.io"><img src="https://img.shields.io/badge/%E2%96%B6%20Ver%20mi%20portafolio-mexzziv.github.io-FF8A3D?style=for-the-badge&labelColor=0B0D10" alt="Ver mi portafolio" /></a>
+</p>
+
+<p align="center">
   <a href="https://www.linkedin.com/in/mexzziv/"><img src="https://img.shields.io/badge/LinkedIn-mexzziv-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:ivan_me_2@hotmail.com"><img src="https://img.shields.io/badge/Correo-ivan__me__2%40hotmail.com-0078D4?style=flat-square&logo=microsoftoutlook&logoColor=white" alt="Correo" /></a>
-  <a href="https://mexzziv.github.io"><img src="https://img.shields.io/badge/Portafolio-mexzziv.github.io-24292F?style=flat-square&logo=githubpages&logoColor=white" alt="Portafolio" /></a>
   <img src="https://img.shields.io/badge/Estado-buscando_empleo-2EA043?style=flat-square" alt="Buscando empleo" />
 </p>
 
@@ -57,11 +60,15 @@ final class IvanMarquez extends Developer
 ## 🔍 Casos de estudio
 
 ### 1 · El catálogo que se estrenó el día más pesado del año
+<img align="right" width="340" src="assets/cover-enviaflores.svg" alt="Gráfica: 150 pedidos en un día normal contra 1,200 el 14 de febrero; catálogo de 2 s a menos de 1 s" />
+
 **EnviaFlores · Laravel, MySQL, Redis**
 
 - **Problema:** el e-commerce nuevo en Laravel salió a producción el **14 de febrero de 2026**, su día de mayor venta (de 100–200 pedidos normales a 1,000–1,200), y no tenía caché. El catálogo tardaba **2 s** en responder.
 - **Qué hice:** rediseñé las consultas del catálogo, eliminé las N+1 y armé un caché por capas según qué tanto cambia cada dato: de **5 minutos** para lo que se mueve mucho a **30 días** para lo estable. Respeta precios y productos por estado, ciudad, fecha y hora.
 - **Resultado:** respuesta promedio de **menos de 1 s**.
+
+<br clear="right"/>
 
 ### 2 · Migrar Atención a Clientes sin tirar producción, con agentes de IA
 **EnviaFlores · CakePHP → Laravel · Claude Code**
@@ -71,11 +78,15 @@ final class IvanMarquez extends Developer
 - **Resultado:** las consultas dejaron de caerse; las más pesadas responden en **1 a 5 s**.
 
 ### 3 · Que cada comercio cobre con su propia cuenta
+<img align="right" width="340" src="assets/cover-pos.svg" alt="Ilustración del POS: ticket cobrado con Mercado Pago y comercios aislados" />
+
 **Plataforma POS SaaS · Laravel, PostgreSQL, React Native, Next.js**
 
 - **Problema:** en un POS multi-tenant, el dinero de cada comercio tiene que llegar a su propia cuenta, sin mezclarse con el de nadie más.
 - **Qué hice:** cada comercio conecta su **Mercado Pago con un botón (OAuth)** y cobra con QR, terminal Point o liga de pago. Sumé webhooks, reembolsos y conciliación por tenant, más **pruebas negativas** que confirman que nadie puede operar recursos ajenos.
 - **Resultado:** el comercio conecta Mercado Pago en un solo paso desde la app, y cada cobro queda conciliado con su cuenta.
+
+<br clear="right"/>
 
 <details>
 <summary><b>Más casos: telecom en Rails y fintech</b></summary>
@@ -116,26 +127,69 @@ timeline
 
 **También:** PHPUnit · RSpec · Pytest · Playwright · k6 · Locust · Sentry · OpenAPI · Jira y Scrum · Claude Code · Codex · MCP · Whisper · Blender.
 
-## 🧪 Laboratorio (lo que construyo fuera del trabajo)
+## 🧪 Laboratorio · lo que construyo por mi cuenta
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/estudio-titanic.jpg" alt="Miniatura 3D del Titanic en estilo voxel" /><br/>
-      <b>🎬 Estudio de documentales 3D</b><br/>
-      <sub>Un guion se convierte en un documental animado en Blender para el canal <a href="https://www.youtube.com/@platicandola4835">PlaticandoLA</a>. Escribí 6 skills de Claude Code, la ficha de época que bloquea los anacronismos, mapas con geografía real y la revisión automática de tomas.</sub>
+      <img src="assets/estudio-titanic-mapa.jpg" alt="Mapa de cubos con la ruta del Titanic: Southampton, Cherburgo, Queenstown y Nueva York" />
+      <h3>🎬 Estudio de documentales 3D</h3>
+      <p>Escribo un guion técnico (escenas, planos, cámara y sonido) y el motor lo convierte en un documental animado en Blender para <a href="https://www.youtube.com/@platicandola4835">PlaticandoLA</a>.</p>
+      <ul>
+        <li><b>6 documentales</b> renderizados, de 9 a 12 minutos cada uno</li>
+        <li>Mapas con <b>10,000 lugares reales</b>: si no encuentra uno, avisa en vez de inventarlo</li>
+        <li>Ficha de época: <b>sin barcos modernos en 1912</b></li>
+        <li><b>2,812 modelos</b> convertidos a cubos y 6 skills de Claude Code</li>
+      </ul>
+      <sub><code>Python</code> <code>Blender</code> <code>Whisper</code> <code>FFmpeg</code></sub>
     </td>
     <td width="50%" valign="top">
-      <img src="assets/estudio-luna.jpg" alt="Miniatura 3D de una escena nocturna en el mar" /><br/>
-      <b>📊 Pulso MX</b><br/>
-      <sub>Análisis de datos públicos de INEGI y datos.gob.mx con un servidor MCP propio sobre DuckDB. Cada subagente usa el modelo más barato que hace bien su tarea. En curso.</sub>
+      <img src="assets/cover-bot.svg" alt="Ilustración de velas de BTC con 71 % de acierto en 31 operaciones" />
+      <h3>📈 Bot de trading para Polymarket</h3>
+      <p>Mercados de 5 minutos: “¿BTC cerrará arriba de cierto precio?”. Soy el autor principal (120 commits).</p>
+      <ul>
+        <li>Momentum en <b>1, 3 y 15 minutos</b> con datos de Binance en tiempo real</li>
+        <li><b>Algoritmo genético</b> que reajusta los parámetros en caliente</li>
+        <li><b>71 % de acierto en 31 operaciones</b> (53.7 h, 644 ciclos). Es una muestra chica y lo documento así</li>
+        <li>Red neuronal de 16 variables para mercados de clima</li>
+      </ul>
+      <sub><code>Python</code> <code>asyncio</code> <code>FastAPI</code> <code>WebSockets</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/cover-pulso.svg" alt="Terminal con el estado de Pulso MX: fuentes INEGI y datos.gob.mx, DuckDB y agentes" />
+      <h3>📊 Pulso MX</h3>
+      <p>Laboratorio de datos públicos de México. Es mi puente del back-end al análisis de datos.</p>
+      <ul>
+        <li><b>Servidor MCP propio</b> sobre DuckDB, más una CLI para trabajar en local</li>
+        <li>Analista con <b>Sonnet</b>; ingesta, verificación y documentación con <b>Haiku</b></li>
+        <li>Microdatos de la <b>Encuesta Intercensal 2025 de INEGI</b></li>
+        <li>Primer análisis: la brecha digital en México, 2020–2025</li>
+      </ul>
+      <sub><code>Python</code> <code>DuckDB</code> <code>MCP</code> <code>Claude Code</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/cover-voz.svg" alt="Onda de audio y 3 tomas, con la toma B elegida" />
+      <h3>🎙️ Clonación de voz</h3>
+      <p>Un modelo de voz en español con acento mexicano para automatizar un podcast, con el consentimiento de cada voz.</p>
+      <ul>
+        <li>Afinado de F5-TTS en 2 etapas: <b>acento mexicano</b> (8,559 pasos) y luego <b>mi voz</b></li>
+        <li>Genera <b>3 tomas por párrafo</b> y Whisper elige la mejor</li>
+        <li>Limpieza de voz y masterizado a <b>−16 LUFS</b></li>
+        <li>Lección: un micrófono Bluetooth graba a ~3 kHz y arruina el dataset</li>
+      </ul>
+      <sub><code>Python</code> <code>F5-TTS</code> <code>Whisper</code> <code>CUDA</code></sub>
     </td>
   </tr>
 </table>
 
-- **📈 Bot de trading para Polymarket** (Python, autor de 120 commits): arquitectura hexagonal, modos backtest, paper y live, y optimización con algoritmos genéticos.
-- **🎙️ Clonación de voz** (F5-TTS, Whisper): modelo en español con acento mexicano y un pipeline que elige la mejor toma y masteriza a -16 LUFS. En curso.
-- **🖥️ Servidor casero** con Linux, Docker, SSH y VPN con Tailscale.
+<p align="center">
+  <img src="assets/estudio-casco.jpg" width="32%" alt="Casco del Titanic con letreros de placas dobladas y remaches" />
+  <img src="assets/estudio-volcan.jpg" width="32%" alt="Volcán de cubos con cráter, magma y burbujas de gas" />
+  <img src="assets/estudio-bermudas.jpg" width="32%" alt="Barco de cubos en el mar del Triángulo de las Bermudas" />
+  <br><sub>Cuadros reales de los documentales, renderizados por el motor.</sub>
+</p>
 
 > La mayor parte de mi código vive en repositorios privados de empresas y de la organización CodeWave Innovations. Con gusto lo muestro en una entrevista.
 
