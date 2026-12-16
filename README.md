@@ -12,7 +12,9 @@
   <img src="https://img.shields.io/badge/Estado-buscando_empleo-2EA043?style=flat-square" alt="Buscando empleo" />
 </p>
 
-Llevo **más de 7 años** haciendo que sistemas reales aguanten tráfico real: un e-commerce que el 14 de febrero recibe **hasta 10 veces sus pedidos normales**, un operador móvil con **10,000 usuarios activos** y, hoy, una **plataforma POS multi-tenant** donde cada comercio cobra con su propia cuenta. Trabajo sobre todo con **PHP y Laravel**, y uso **agentes de IA** a diario con reglas claras: nada se integra sin pruebas y CI en verde.
+Llevo **más de 7 años** haciendo que sistemas reales aguanten tráfico real: un e-commerce que el 14 de febrero recibe **hasta 10 veces sus pedidos normales**, un operador móvil con **10,000 usuarios activos** y, hoy, el **SaaS multi-tenant de un cliente** donde cada comercio cobra con su propia cuenta. Trabajo sobre todo con **PHP y Laravel**, y ahora me especializo en **seguridad de aplicaciones** y **análisis de datos**.
+
+Trabajo con **Claude Code como equipo de agentes**: escribo mis propios **servidores MCP**, **subagentes** y **skills**, y las reglas que no se pueden saltar. La IA ejecuta; yo diseño y verifico. Nada se integra sin pruebas y CI en verde.
 
 ```php
 <?php
@@ -21,7 +23,7 @@ namespace Mexzziv;
 
 final class IvanMarquez extends Developer
 {
-    public array $busco = ['Full Stack', 'Back-End', 'Tech Lead'];
+    public array $busco = ['Back-End', 'Full Stack', 'Tech Lead', 'AppSec'];
     public string $modalidad = 'Remoto · o Toluca, Querétaro y CDMX';
 
     public function stack(): array
@@ -29,7 +31,8 @@ final class IvanMarquez extends Developer
         return [
             'diario'  => ['PHP 8', 'Laravel', 'MySQL', 'PostgreSQL', 'Redis', 'Docker'],
             'también' => ['Rails', 'FastAPI', 'Django', 'React Native', 'Next.js', 'TypeScript'],
-            'ia'      => ['Claude Code', 'Codex', 'MCP', 'subagentes', 'skills propias'],
+            'ia'      => ['Claude Code', 'Codex', 'servidores MCP propios', 'subagentes', 'skills propias'],
+            'appsec'  => ['OWASP', 'CVSS', 'pentest web', 'multi-tenant', 'SSRF', 'IDOR'],
         ];
     }
 
@@ -53,9 +56,26 @@ final class IvanMarquez extends Developer
     <td align="center" width="20%"><h2>2 s → &lt;1 s</h2><sub>respuesta del catálogo<br/>tras mi rediseño de caché</sub></td>
     <td align="center" width="20%"><h2>10,000</h2><sub>usuarios activos<br/>en Betterware Connect</sub></td>
     <td align="center" width="20%"><h2>85–90 %</h2><sub>cobertura de pruebas<br/>con RSpec</sub></td>
-    <td align="center" width="20%"><h2>1,400+</h2><sub>commits míos en la<br/>plataforma POS</sub></td>
+    <td align="center" width="20%"><h2>10</h2><sub>vulnerabilidades corregidas<br/>en el SaaS de un cliente</sub></td>
   </tr>
 </table>
+
+## 🔐 Seguridad de aplicaciones · [`appsec-lab`](https://github.com/mexzziv/appsec-lab)
+
+Reproduzco vulnerabilidades encontradas en sistemas de clientes, con código nuevo y datos ficticios: app vulnerable, exploit, corrección, tests en ambos modos y reporte con CVSS/CWE.
+
+- **Lab 01 · Multi-tenant breaker:** cuatro fugas entre tenants en un SaaS Laravel (contexto sin resolver, jobs en cola, IDOR, escalada con `exists:`). El CI exige **4/4 exploits antes de la corrección y 0/4 después**.
+- **[Casos de clientes anonimizados](https://github.com/mexzziv/appsec-lab/tree/main/casos):** pentest interno con 10 hallazgos corregidos y diseño de controles (SSRF con DNS rebinding, inyección de fórmulas, LLM, PCI DSS SAQ-A).
+
+## 🤖 Cómo trabajo con Claude
+
+| Pieza | Cómo la uso |
+|---|---|
+| **Claude Code** | Mi entorno diario: los agentes investigan, implementan y documentan bajo reglas que yo defino |
+| **Servidores MCP propios** | `inegi`, `datosgob` y `pulso`: acceso *controlado* a APIs, catálogos y SQL de solo lectura |
+| **Subagentes** | Cada tarea con el modelo más barato que la hace bien: analista con Sonnet; ingesta, verificación y documentación con Haiku |
+| **Skills y `CLAUDE.md`** | El dominio por escrito: 6 skills del estudio 3D, orquestación de datos y reglas como "nunca exponer datos de clientes" |
+| **Permisos y revisión** | El agente no puede leer `.env`; reviso lo que propone (los CVSS iniciales del AppSec Lab estaban mal y los corregí) y los commits llevan `Co-Authored-By: Claude` |
 
 ## 🔍 Casos de estudio
 
@@ -78,13 +98,13 @@ final class IvanMarquez extends Developer
 - **Resultado:** las consultas dejaron de caerse; las más pesadas responden en **1 a 5 s**.
 
 ### 3 · Que cada comercio cobre con su propia cuenta
-<img align="right" width="340" src="assets/cover-pos.svg" alt="Ilustración del POS: ticket cobrado con Mercado Pago y comercios aislados" />
+<img align="right" width="340" src="assets/cover-pos.svg" alt="Ilustración del punto de venta: ticket cobrado y comercios aislados" />
 
-**Plataforma POS SaaS · Laravel, PostgreSQL, React Native, Next.js**
+**Cliente A (confidencial) · SaaS de punto de venta multi-tenant**
 
 - **Problema:** en un POS multi-tenant, el dinero de cada comercio tiene que llegar a su propia cuenta, sin mezclarse con el de nadie más.
-- **Qué hice:** cada comercio conecta su **Mercado Pago con un botón (OAuth)** y cobra con QR, terminal Point o liga de pago. Sumé webhooks, reembolsos y conciliación por tenant, más **pruebas negativas** que confirman que nadie puede operar recursos ajenos.
-- **Resultado:** el comercio conecta Mercado Pago en un solo paso desde la app, y cada cobro queda conciliado con su cuenta.
+- **Qué hice:** cada comercio conecta su propia cuenta de cobro con **OAuth**, con webhooks, reembolsos y conciliación por tenant, más **pruebas negativas** que confirman que nadie puede operar recursos ajenos. También hice un **pentest interno** con 10 hallazgos corregidos.
+- **Resultado:** cada cobro queda conciliado con la cuenta de su comercio, y las ventas concurrentes pasaron del **37 % al 100 %** de éxito tras corregir una condición de carrera.
 
 <br clear="right"/>
 
@@ -114,7 +134,8 @@ timeline
     2022 : Grupo Panamotors · ERP de 3 sucursales, de Laravel a Django
     2023 : EnviaFlores · migración del e-commerce a Laravel
     2026 : EnviaFlores · tech lead en formación
-         : Plataforma POS SaaS multi-tenant
+         : SaaS multi-tenant para clientes
+         : Transición a AppSec y análisis de datos
 ```
 
 ## 🛠️ Herramientas
@@ -124,6 +145,8 @@ timeline
   <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vue&theme=dark" alt="Front-end y móvil" /><br/>
   <img src="https://skillicons.dev/icons?i=mysql,postgres,redis,docker,aws,githubactions,gitlab,linux,nginx&theme=dark" alt="Datos e infraestructura" />
 </p>
+
+**Seguridad:** OWASP Top 10 · CVSS · pentest web (IDOR, SSRF, control de acceso) · hardening · PCI DSS SAQ-A.
 
 **También:** PHPUnit · RSpec · Pytest · Playwright · k6 · Locust · Sentry · OpenAPI · Jira y Scrum · Claude Code · Codex · MCP · Whisper · Blender.
 
@@ -159,13 +182,13 @@ timeline
   <tr>
     <td width="50%" valign="top">
       <img src="assets/cover-pulso.svg" alt="Terminal con el estado de Pulso MX: fuentes INEGI y datos.gob.mx, DuckDB y agentes" />
-      <h3>📊 Pulso MX</h3>
-      <p>Laboratorio de datos públicos de México. Es mi puente del back-end al análisis de datos.</p>
+      <h3>📊 <a href="https://github.com/mexzziv/pulso-mx">Pulso MX</a></h3>
+      <p>Laboratorio de datos públicos de México. Es mi puente del back-end al análisis de datos. <a href="https://mexzziv.github.io/pulso-mx/dashboard/fase1/">Dashboard en vivo</a>.</p>
       <ul>
-        <li><b>Servidor MCP propio</b> sobre DuckDB, más una CLI para trabajar en local</li>
+        <li><b>3 servidores MCP propios</b> (<code>inegi</code>, <code>datosgob</code>, <code>pulso</code>) y skills de orquestación</li>
         <li>Analista con <b>Sonnet</b>; ingesta, verificación y documentación con <b>Haiku</b></li>
         <li>Microdatos de la <b>Encuesta Intercensal 2025 de INEGI</b></li>
-        <li>Primer análisis: la brecha digital en México, 2020–2025</li>
+        <li>Primer análisis publicado: la brecha digital municipal, 2020–2025</li>
       </ul>
       <sub><code>Python</code> <code>DuckDB</code> <code>MCP</code> <code>Claude Code</code></sub>
     </td>
@@ -191,18 +214,19 @@ timeline
   <br><sub>Cuadros reales de los documentales, renderizados por el motor.</sub>
 </p>
 
-> La mayor parte de mi código vive en repositorios privados de empresas y de la organización CodeWave Innovations. Con gusto lo muestro en una entrevista.
+> La mayor parte de mi código vive en repositorios privados de empresas y clientes. Los clientes actuales aparecen de forma anónima.
 
 <details>
 <summary><b>🇺🇸 In English</b></summary>
 
 <br>
 
-**Full Stack / Back-End Developer** (PHP/Laravel, Ruby on Rails, Python/FastAPI, TypeScript) with **7+ years** in production: e-commerce, ERPs, fintech, telecom and multi-tenant POS.
+**Back-End / Full Stack Developer moving into AppSec** (PHP/Laravel, Ruby on Rails, Python/FastAPI, TypeScript) with **7+ years** in production: e-commerce, ERPs, fintech, telecom and multi-tenant POS.
 
 - **EnviaFlores (2023–2026):** helped migrate the storefront from CakePHP to Laravel. It went live on Valentine's Day, with peaks of 1,000–1,200 orders a day, and I designed its catalog cache (2 s → under 1 s). Led the migration of 3 customer-service modules with Claude Code agents.
 - **Earlier:** Rails back-end for a mobile carrier (~10,000 active users, 85–90 % RSpec coverage), tech lead of 5 developers at a fintech, technical reference on an automotive ERP.
-- **Now:** main author (1,400+ commits) of a multi-tenant POS SaaS with per-tenant payments, CFDI invoicing, OpenAPI contracts, Playwright, k6 and self-hosted CI.
+- **Now:** co-lead developer of a client's multi-tenant POS SaaS (confidential): per-tenant payments, an internal pentest with 10 fixed findings, OpenAPI contracts, k6 and self-hosted CI.
+- **Moving into application security and data:** [appsec-lab](https://github.com/mexzziv/appsec-lab) (real vulnerability classes reproduced with exploit, fix, tests and a CVSS report) and [pulso-mx](https://github.com/mexzziv/pulso-mx) (Mexican open data with custom MCP servers, subagents and skills). Built with Claude Code as an agent team, always verified by tests and CI.
 
 </details>
 

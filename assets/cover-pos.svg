@@ -13,11 +13,11 @@
             <text x="80" y="246" fill="#9AA5B1" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14">Total</text>
             <text x="330" y="248" text-anchor="end" fill="#E8EDF2" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="700">$143.00</text>
             <rect x="80" y="276" width="250" height="48" rx="12" fill="#3FD07A"/>
-            <text x="205" y="306" text-anchor="middle" fill="#06210F" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="600">✓ Cobrado con Mercado Pago</text>
+            <text x="205" y="306" text-anchor="middle" fill="#06210F" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="600">✓ Cobro aprobado</text>
             <g font-family="Consolas,Menlo,monospace" font-size="12">
               <rect x="390" y="78" width="200" height="56" rx="12" fill="#11151B" stroke="#2A3A55"/><circle cx="414" cy="106" r="8" fill="#FF8A3D"/><text x="432" y="102" fill="#E8EDF2">tenant: cafeteria</text><text x="432" y="120" fill="#66717D">QR · cuenta propia</text>
-              <rect x="410" y="150" width="200" height="56" rx="12" fill="#11151B" stroke="#2A3A55"/><circle cx="434" cy="178" r="8" fill="#4F8CFF"/><text x="452" y="174" fill="#E8EDF2">tenant: taller</text><text x="452" y="192" fill="#66717D">terminal Point</text>
-              <rect x="390" y="222" width="200" height="56" rx="12" fill="#11151B" stroke="#2A3A55"/><circle cx="414" cy="250" r="8" fill="#3FD07A"/><text x="432" y="246" fill="#E8EDF2">tenant: farmacia</text><text x="432" y="264" fill="#66717D">CFDI · autofactura</text>
+              <rect x="410" y="150" width="200" height="56" rx="12" fill="#11151B" stroke="#2A3A55"/><circle cx="434" cy="178" r="8" fill="#4F8CFF"/><text x="452" y="174" fill="#E8EDF2">tenant: taller</text><text x="452" y="192" fill="#66717D">terminal</text>
+              <rect x="390" y="222" width="200" height="56" rx="12" fill="#11151B" stroke="#2A3A55"/><circle cx="414" cy="250" r="8" fill="#3FD07A"/><text x="432" y="246" fill="#E8EDF2">tenant: farmacia</text><text x="432" y="264" fill="#66717D">factura electrónica</text>
               <text x="390" y="318" fill="#66717D">cada comercio, aislado</text>
             </g>
           </svg>
